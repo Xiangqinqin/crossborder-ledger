@@ -1,0 +1,1550 @@
+{
+  "generated_at": "2026-11-26T08:05:23.103Z",
+  "rules_version": "1.0.0",
+  "as_of": "2026-11-26",
+  "disclaimer": "测算示意，非税务与合规建议。所有税率为公开参考示例值，实际以 HS 编码归类、目的国当期法规、平台账单与专业顾问意见为准。",
+  "cases": [
+    {
+      "id": "demo-1",
+      "label": "路演 Live Demo · 手机壳",
+      "note": "口令 90 秒三幕第 ② 幕指定案例",
+      "input": {
+        "category": "3c",
+        "price_cny": 80,
+        "weight_g": 200,
+        "shipping": "direct",
+        "markets": [
+          "us",
+          "eu",
+          "uk",
+          "sea"
+        ]
+      },
+      "interpretation": [
+        "在 ¥80 客单价、200g、小包直邮 的条件下，4 个市场中有 1 个仍为正利润。",
+        "表现最好的是东南亚（示意）：单件净利 +¥4.14（利润率 5.2%）；盈亏平衡客单价为 ¥70.32，当前定价已高于该线。",
+        "最吃力的是欧盟：单件净利 ¥-64.7，主要由物流成本与新增税费共同挤压。",
+        "按四市场平均，改用海外仓可让单件净利变化 +¥9.39；海外仓还会带来备货资金占用与滞销风险，需结合销量稳定性判断。",
+        "注意欧盟列：2026-07-01 起过渡期按商品类别固定征 €3，已计入本次测算；英国 135 英镑豁免目前仅「宣布取消」尚未生效，本表按现行规则计算并单列影子情景。以上为测算示意，非税务与合规建议，实际税率以 HS 编码归类、目的国当期法规与平台账单为准。"
+      ],
+      "result": {
+        "ok": true,
+        "input": {
+          "category": "3c",
+          "category_label": "3C 数码配件",
+          "price_cny": 80,
+          "weight_g": 200,
+          "shipping": "direct",
+          "shipping_label": "小包直邮",
+          "cogs_cny": null,
+          "markets": [
+            "us",
+            "eu",
+            "uk",
+            "sea"
+          ]
+        },
+        "ranking": [
+          {
+            "market_id": "sea",
+            "label": "东南亚（示意）",
+            "profit_cny": 4.14
+          },
+          {
+            "market_id": "us",
+            "label": "美国",
+            "profit_cny": -35.38
+          },
+          {
+            "market_id": "uk",
+            "label": "英国",
+            "profit_cny": -42.61
+          },
+          {
+            "market_id": "eu",
+            "label": "欧盟",
+            "profit_cny": -64.7
+          }
+        ],
+        "best": {
+          "market_id": "sea",
+          "market_label": "东南亚（示意）"
+        },
+        "profitable_count": 1,
+        "shipping_comparison": {
+          "rows": [
+            {
+              "market_id": "us",
+              "market_label": "美国",
+              "direct_profit_cny": -35.38,
+              "overseas_profit_cny": -28.63,
+              "delta_cny": 6.75,
+              "better": "overseas"
+            },
+            {
+              "market_id": "eu",
+              "market_label": "欧盟",
+              "direct_profit_cny": -64.7,
+              "overseas_profit_cny": -31.92,
+              "delta_cny": 32.78,
+              "better": "overseas"
+            },
+            {
+              "market_id": "uk",
+              "market_label": "英国",
+              "direct_profit_cny": -42.61,
+              "overseas_profit_cny": -42.62,
+              "delta_cny": -0.01,
+              "better": "tie"
+            },
+            {
+              "market_id": "sea",
+              "market_label": "东南亚（示意）",
+              "direct_profit_cny": 4.14,
+              "overseas_profit_cny": 2.17,
+              "delta_cny": -1.97,
+              "better": "direct"
+            }
+          ],
+          "avg_delta_cny": 9.39,
+          "recommended": "overseas"
+        },
+        "audit": {
+          "rules_version": "1.0.0",
+          "as_of": "2026-11-26",
+          "disclaimer": "测算示意，非税务与合规建议。所有税率为公开参考示例值，实际以 HS 编码归类、目的国当期法规、平台账单与专业顾问意见为准。",
+          "rate_disclaimer": "示例税率，实际以 HS 编码归类为准",
+          "cogs_disclaimer": "默认采购成本比例为演示假设，可在「进阶」中按实际单件成本覆盖",
+          "formula": "profit(p) = A·p − B；盈亏平衡 p* = B / A",
+          "engine": "src/engine.js（纯本地 JS，无 LLM 参与）"
+        },
+        "markets": [
+          {
+            "market_id": "us",
+            "market_label": "美国",
+            "currency": "USD",
+            "price_local": 11.27,
+            "profit_local": -4.98,
+            "profit_cny": -35.38,
+            "margin": -0.4422,
+            "breakeven_cny": 168.45,
+            "duty_model": "从价 3%（示例税率，实际以 HS 编码归类为准）",
+            "lines": [
+              {
+                "key": "revenue",
+                "label": "售价",
+                "local": 11.27,
+                "cny": 80
+              },
+              {
+                "key": "cogs",
+                "label": "采购成本",
+                "local": 3.94,
+                "cny": 28
+              },
+              {
+                "key": "duty",
+                "label": "关税",
+                "local": 0.34,
+                "cny": 2.4
+              },
+              {
+                "key": "vat",
+                "label": "销售税（平台代扣示意）",
+                "local": 0.79,
+                "cny": 5.6
+              },
+              {
+                "key": "commission",
+                "label": "平台佣金（示意）",
+                "local": 1.69,
+                "cny": 12
+              },
+              {
+                "key": "handling",
+                "label": "报关 + 支付处理固定费（示意）",
+                "local": 3.49,
+                "cny": 24.78
+              },
+              {
+                "key": "logistics",
+                "label": "物流成本",
+                "local": 6,
+                "cny": 42.6
+              }
+            ],
+            "compliance": [
+              {
+                "id": "us_customs",
+                "label": "正式报关 / 完整申报数据",
+                "required": "required",
+                "source_ids": [
+                  "P_US_2025_08"
+                ]
+              },
+              {
+                "id": "us_sales_tax",
+                "label": "州销售税登记或平台代扣核对",
+                "required": "required",
+                "source_ids": [
+                  "S14"
+                ]
+              },
+              {
+                "id": "us_fcc",
+                "label": "FCC（含无线功能的 3C）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "us_fda",
+                "label": "FDA（美妆 / 食品接触）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "us_cpsc",
+                "label": "CPSC / 儿童产品证书（玩具）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "us_ip",
+                "label": "商标 / 专利与平台品牌备案",
+                "required": "required",
+                "source_ids": []
+              }
+            ],
+            "pending_scenario": null
+          },
+          {
+            "market_id": "eu",
+            "market_label": "欧盟",
+            "currency": "EUR",
+            "price_local": 10.39,
+            "profit_local": -8.4,
+            "profit_cny": -64.7,
+            "margin": -0.8088,
+            "breakeven_cny": 295.68,
+            "duty_model": "按件/按类固定关税 EUR 3",
+            "lines": [
+              {
+                "key": "revenue",
+                "label": "售价",
+                "local": 10.39,
+                "cny": 80
+              },
+              {
+                "key": "cogs",
+                "label": "采购成本",
+                "local": 3.64,
+                "cny": 28
+              },
+              {
+                "key": "duty",
+                "label": "关税",
+                "local": 3,
+                "cny": 23.1
+              },
+              {
+                "key": "vat",
+                "label": "VAT（示例，成员国 17%–27%）",
+                "local": 3.8,
+                "cny": 29.24
+              },
+              {
+                "key": "commission",
+                "label": "平台佣金（示意）",
+                "local": 1.56,
+                "cny": 12
+              },
+              {
+                "key": "handling",
+                "label": "清关 + 支付处理固定费（示意）",
+                "local": 1.2,
+                "cny": 9.24
+              },
+              {
+                "key": "logistics",
+                "label": "物流成本",
+                "local": 5.6,
+                "cny": 43.12
+              }
+            ],
+            "compliance": [
+              {
+                "id": "eu_ioss",
+                "label": "IOSS 注册 / 委托中介申报 VAT",
+                "required": "required",
+                "source_ids": [
+                  "P_EU_2021_07",
+                  "Z03",
+                  "Z04"
+                ]
+              },
+              {
+                "id": "eu_gpsr",
+                "label": "GPSR 欧盟境内责任人 + 产品安全信息",
+                "required": "required",
+                "source_ids": []
+              },
+              {
+                "id": "eu_epr",
+                "label": "EPR 包装 / 电子电器 / 电池注册",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "eu_ce",
+                "label": "CE 符合性声明（3C / 玩具）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "eu_cpn",
+                "label": "CPNP 化妆品通报（美妆）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "eu_trademark",
+                "label": "EUIPO 商标与平台品牌备案",
+                "required": "required",
+                "source_ids": []
+              }
+            ],
+            "pending_scenario": null
+          },
+          {
+            "market_id": "uk",
+            "market_label": "英国",
+            "currency": "GBP",
+            "price_local": 8.7,
+            "profit_local": -4.63,
+            "profit_cny": -42.61,
+            "margin": -0.5326,
+            "breakeven_cny": 222.03,
+            "duty_model": "阈值内免关税",
+            "lines": [
+              {
+                "key": "revenue",
+                "label": "售价",
+                "local": 8.7,
+                "cny": 80
+              },
+              {
+                "key": "cogs",
+                "label": "采购成本",
+                "local": 3.04,
+                "cny": 28
+              },
+              {
+                "key": "duty",
+                "label": "关税",
+                "local": 0,
+                "cny": 0
+              },
+              {
+                "key": "vat",
+                "label": "VAT 20%",
+                "local": 2.78,
+                "cny": 25.57
+              },
+              {
+                "key": "commission",
+                "label": "平台佣金（示意）",
+                "local": 1.3,
+                "cny": 12
+              },
+              {
+                "key": "handling",
+                "label": "清关 + 支付处理固定费（示意）",
+                "local": 1,
+                "cny": 9.2
+              },
+              {
+                "key": "logistics",
+                "label": "物流成本",
+                "local": 5.2,
+                "cny": 47.84
+              }
+            ],
+            "compliance": [
+              {
+                "id": "uk_vat",
+                "label": "UK VAT 注册 / 平台代扣核对",
+                "required": "required",
+                "source_ids": [
+                  "S04"
+                ]
+              },
+              {
+                "id": "ukca",
+                "label": "UKCA / CE 符合性（3C / 玩具）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "uk_epr",
+                "label": "包装 EPR 注册",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "uk_trademark",
+                "label": "UKIPO 商标",
+                "required": "required",
+                "source_ids": []
+              },
+              {
+                "id": "uk_watch",
+                "label": "跟踪 2026-03-06 咨询结果与生效日",
+                "required": "pending",
+                "source_ids": [
+                  "P_UK_2025_11"
+                ]
+              }
+            ],
+            "pending_scenario": {
+              "id": "P_UK_2025_11",
+              "label": "若 135 英镑豁免取消后",
+              "extra_duty_rate": 0.08,
+              "profit_cny": -50.29,
+              "delta_cny": -7.68,
+              "note": "报道区间 5%–12%，取 8% 作影子情景；最晚 2029-03 前生效。仅作对比展示，不计入现行净利润。",
+              "in_calc": false,
+              "sources": [
+                {
+                  "id": "S04",
+                  "title": "英国取消小额包裹关税豁免 所有商品统一缴纳关税（2025 秋季预算解读）",
+                  "publisher": "镇江贸促网 / 贸易夜航",
+                  "date": "2025-12",
+                  "url": "http://www.ccpitzj.org.cn/zjmcw/fwflfg/202512/d69a018ebbde4695af2e6ae9d49cb8d8.shtml",
+                  "kind": "government"
+                },
+                {
+                  "id": "S06",
+                  "title": "低价包裹免税时代终结",
+                  "publisher": "泉州晚报",
+                  "date": "2025-11-28",
+                  "url": "https://szb.qzwb.com/qzwb/pc/cons/202511/28/content_162631.html",
+                  "kind": "media"
+                }
+              ]
+            }
+          },
+          {
+            "market_id": "sea",
+            "market_label": "东南亚（示意）",
+            "currency": "USD",
+            "price_local": 11.27,
+            "profit_local": 0.58,
+            "profit_cny": 4.14,
+            "margin": 0.0518,
+            "breakeven_cny": 70.32,
+            "duty_model": "从价 3%（示例税率，实际以 HS 编码归类为准）",
+            "lines": [
+              {
+                "key": "revenue",
+                "label": "售价",
+                "local": 11.27,
+                "cny": 80
+              },
+              {
+                "key": "cogs",
+                "label": "采购成本",
+                "local": 3.94,
+                "cny": 28
+              },
+              {
+                "key": "duty",
+                "label": "关税",
+                "local": 0.34,
+                "cny": 2.4
+              },
+              {
+                "key": "vat",
+                "label": "GST / VAT（示意）",
+                "local": 1.05,
+                "cny": 7.46
+              },
+              {
+                "key": "commission",
+                "label": "平台佣金（示意）",
+                "local": 1.35,
+                "cny": 9.6
+              },
+              {
+                "key": "handling",
+                "label": "清关 + 支付处理固定费（示意）",
+                "local": 0.6,
+                "cny": 4.26
+              },
+              {
+                "key": "logistics",
+                "label": "物流成本",
+                "local": 3.4,
+                "cny": 24.14
+              }
+            ],
+            "compliance": [
+              {
+                "id": "sea_gst",
+                "label": "目的国 GST / VAT 登记与低值商品代扣",
+                "required": "required",
+                "source_ids": []
+              },
+              {
+                "id": "sea_cert",
+                "label": "当地认证（如 SIRIM / SNI / TISI，按国别）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "sea_origin",
+                "label": "RCEP 原产地证与 HS 归类复核",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "sea_trademark",
+                "label": "目的国商标与平台品牌备案",
+                "required": "required",
+                "source_ids": []
+              }
+            ],
+            "pending_scenario": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo-2",
+      "label": "连衣裙 · 直邮 vs 海外仓",
+      "note": "用于展示发货方式对比结论",
+      "input": {
+        "category": "apparel",
+        "price_cny": 199,
+        "weight_g": 450,
+        "shipping": "direct",
+        "markets": [
+          "us",
+          "eu",
+          "uk",
+          "sea"
+        ]
+      },
+      "interpretation": [
+        "在 ¥199 客单价、450g、小包直邮 的条件下，4 个市场中有 1 个仍为正利润。",
+        "表现最好的是东南亚（示意）：单件净利 +¥30.65（利润率 15.4%）；盈亏平衡客单价为 ¥118.67，当前定价已高于该线。",
+        "最吃力的是欧盟：单件净利 ¥-49.08，主要由物流成本与新增税费共同挤压。",
+        "按四市场平均，改用海外仓可让单件净利变化 +¥15.36；海外仓还会带来备货资金占用与滞销风险，需结合销量稳定性判断。",
+        "注意欧盟列：2026-07-01 起过渡期按商品类别固定征 €3，已计入本次测算；英国 135 英镑豁免目前仅「宣布取消」尚未生效，本表按现行规则计算并单列影子情景。以上为测算示意，非税务与合规建议，实际税率以 HS 编码归类、目的国当期法规与平台账单为准。"
+      ],
+      "result": {
+        "ok": true,
+        "input": {
+          "category": "apparel",
+          "category_label": "服饰",
+          "price_cny": 199,
+          "weight_g": 450,
+          "shipping": "direct",
+          "shipping_label": "小包直邮",
+          "cogs_cny": null,
+          "markets": [
+            "us",
+            "eu",
+            "uk",
+            "sea"
+          ]
+        },
+        "ranking": [
+          {
+            "market_id": "sea",
+            "label": "东南亚（示意）",
+            "profit_cny": 30.65
+          },
+          {
+            "market_id": "us",
+            "label": "美国",
+            "profit_cny": -20.59
+          },
+          {
+            "market_id": "uk",
+            "label": "英国",
+            "profit_cny": -30.08
+          },
+          {
+            "market_id": "eu",
+            "label": "欧盟",
+            "profit_cny": -49.08
+          }
+        ],
+        "best": {
+          "market_id": "sea",
+          "market_label": "东南亚（示意）"
+        },
+        "profitable_count": 1,
+        "shipping_comparison": {
+          "rows": [
+            {
+              "market_id": "us",
+              "market_label": "美国",
+              "direct_profit_cny": -20.59,
+              "overseas_profit_cny": 4.79,
+              "delta_cny": 25.38,
+              "better": "overseas"
+            },
+            {
+              "market_id": "eu",
+              "market_label": "欧盟",
+              "direct_profit_cny": -49.08,
+              "overseas_profit_cny": -19.44,
+              "delta_cny": 29.64,
+              "better": "overseas"
+            },
+            {
+              "market_id": "uk",
+              "market_label": "英国",
+              "direct_profit_cny": -30.08,
+              "overseas_profit_cny": -31.58,
+              "delta_cny": -1.5,
+              "better": "direct"
+            },
+            {
+              "market_id": "sea",
+              "market_label": "东南亚（示意）",
+              "direct_profit_cny": 30.65,
+              "overseas_profit_cny": 38.56,
+              "delta_cny": 7.91,
+              "better": "overseas"
+            }
+          ],
+          "avg_delta_cny": 15.36,
+          "recommended": "overseas"
+        },
+        "audit": {
+          "rules_version": "1.0.0",
+          "as_of": "2026-11-26",
+          "disclaimer": "测算示意，非税务与合规建议。所有税率为公开参考示例值，实际以 HS 编码归类、目的国当期法规、平台账单与专业顾问意见为准。",
+          "rate_disclaimer": "示例税率，实际以 HS 编码归类为准",
+          "cogs_disclaimer": "默认采购成本比例为演示假设，可在「进阶」中按实际单件成本覆盖",
+          "formula": "profit(p) = A·p − B；盈亏平衡 p* = B / A",
+          "engine": "src/engine.js（纯本地 JS，无 LLM 参与）"
+        },
+        "markets": [
+          {
+            "market_id": "us",
+            "market_label": "美国",
+            "currency": "USD",
+            "price_local": 28.03,
+            "profit_local": -2.9,
+            "profit_cny": -20.59,
+            "margin": -0.1035,
+            "breakeven_cny": 256.19,
+            "duty_model": "从价 12%（示例税率，实际以 HS 编码归类为准）",
+            "lines": [
+              {
+                "key": "revenue",
+                "label": "售价",
+                "local": 28.03,
+                "cny": 199
+              },
+              {
+                "key": "cogs",
+                "label": "采购成本",
+                "local": 8.41,
+                "cny": 59.7
+              },
+              {
+                "key": "duty",
+                "label": "关税",
+                "local": 3.36,
+                "cny": 23.88
+              },
+              {
+                "key": "vat",
+                "label": "销售税（平台代扣示意）",
+                "local": 1.96,
+                "cny": 13.93
+              },
+              {
+                "key": "commission",
+                "label": "平台佣金（示意）",
+                "local": 4.2,
+                "cny": 29.85
+              },
+              {
+                "key": "handling",
+                "label": "报关 + 支付处理固定费（示意）",
+                "local": 3.49,
+                "cny": 24.78
+              },
+              {
+                "key": "logistics",
+                "label": "物流成本",
+                "local": 9.5,
+                "cny": 67.45
+              }
+            ],
+            "compliance": [
+              {
+                "id": "us_customs",
+                "label": "正式报关 / 完整申报数据",
+                "required": "required",
+                "source_ids": [
+                  "P_US_2025_08"
+                ]
+              },
+              {
+                "id": "us_sales_tax",
+                "label": "州销售税登记或平台代扣核对",
+                "required": "required",
+                "source_ids": [
+                  "S14"
+                ]
+              },
+              {
+                "id": "us_fcc",
+                "label": "FCC（含无线功能的 3C）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "us_fda",
+                "label": "FDA（美妆 / 食品接触）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "us_cpsc",
+                "label": "CPSC / 儿童产品证书（玩具）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "us_ip",
+                "label": "商标 / 专利与平台品牌备案",
+                "required": "required",
+                "source_ids": []
+              }
+            ],
+            "pending_scenario": null
+          },
+          {
+            "market_id": "eu",
+            "market_label": "欧盟",
+            "currency": "EUR",
+            "price_local": 25.84,
+            "profit_local": -6.37,
+            "profit_cny": -49.08,
+            "margin": -0.2467,
+            "breakeven_cny": 339.24,
+            "duty_model": "按件/按类固定关税 EUR 3",
+            "lines": [
+              {
+                "key": "revenue",
+                "label": "售价",
+                "local": 25.84,
+                "cny": 199
+              },
+              {
+                "key": "cogs",
+                "label": "采购成本",
+                "local": 7.75,
+                "cny": 59.7
+              },
+              {
+                "key": "duty",
+                "label": "关税",
+                "local": 3,
+                "cny": 23.1
+              },
+              {
+                "key": "vat",
+                "label": "VAT（示例，成员国 17%–27%）",
+                "local": 7.54,
+                "cny": 58.05
+              },
+              {
+                "key": "commission",
+                "label": "平台佣金（示意）",
+                "local": 3.88,
+                "cny": 29.85
+              },
+              {
+                "key": "handling",
+                "label": "清关 + 支付处理固定费（示意）",
+                "local": 1.2,
+                "cny": 9.24
+              },
+              {
+                "key": "logistics",
+                "label": "物流成本",
+                "local": 8.85,
+                "cny": 68.15
+              }
+            ],
+            "compliance": [
+              {
+                "id": "eu_ioss",
+                "label": "IOSS 注册 / 委托中介申报 VAT",
+                "required": "required",
+                "source_ids": [
+                  "P_EU_2021_07",
+                  "Z03",
+                  "Z04"
+                ]
+              },
+              {
+                "id": "eu_gpsr",
+                "label": "GPSR 欧盟境内责任人 + 产品安全信息",
+                "required": "required",
+                "source_ids": []
+              },
+              {
+                "id": "eu_epr",
+                "label": "EPR 包装 / 电子电器 / 电池注册",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "eu_ce",
+                "label": "CE 符合性声明（3C / 玩具）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "eu_cpn",
+                "label": "CPNP 化妆品通报（美妆）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "eu_trademark",
+                "label": "EUIPO 商标与平台品牌备案",
+                "required": "required",
+                "source_ids": []
+              }
+            ],
+            "pending_scenario": null
+          },
+          {
+            "market_id": "uk",
+            "market_label": "英国",
+            "currency": "GBP",
+            "price_local": 21.63,
+            "profit_local": -3.27,
+            "profit_cny": -30.08,
+            "margin": -0.1511,
+            "breakeven_cny": 284.94,
+            "duty_model": "阈值内免关税",
+            "lines": [
+              {
+                "key": "revenue",
+                "label": "售价",
+                "local": 21.63,
+                "cny": 199
+              },
+              {
+                "key": "cogs",
+                "label": "采购成本",
+                "local": 6.49,
+                "cny": 59.7
+              },
+              {
+                "key": "duty",
+                "label": "关税",
+                "local": 0,
+                "cny": 0
+              },
+              {
+                "key": "vat",
+                "label": "VAT 20%",
+                "local": 5.97,
+                "cny": 54.89
+              },
+              {
+                "key": "commission",
+                "label": "平台佣金（示意）",
+                "local": 3.24,
+                "cny": 29.85
+              },
+              {
+                "key": "handling",
+                "label": "清关 + 支付处理固定费（示意）",
+                "local": 1,
+                "cny": 9.2
+              },
+              {
+                "key": "logistics",
+                "label": "物流成本",
+                "local": 8.2,
+                "cny": 75.44
+              }
+            ],
+            "compliance": [
+              {
+                "id": "uk_vat",
+                "label": "UK VAT 注册 / 平台代扣核对",
+                "required": "required",
+                "source_ids": [
+                  "S04"
+                ]
+              },
+              {
+                "id": "ukca",
+                "label": "UKCA / CE 符合性（3C / 玩具）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "uk_epr",
+                "label": "包装 EPR 注册",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "uk_trademark",
+                "label": "UKIPO 商标",
+                "required": "required",
+                "source_ids": []
+              },
+              {
+                "id": "uk_watch",
+                "label": "跟踪 2026-03-06 咨询结果与生效日",
+                "required": "pending",
+                "source_ids": [
+                  "P_UK_2025_11"
+                ]
+              }
+            ],
+            "pending_scenario": {
+              "id": "P_UK_2025_11",
+              "label": "若 135 英镑豁免取消后",
+              "extra_duty_rate": 0.08,
+              "profit_cny": -49.18,
+              "delta_cny": -19.1,
+              "note": "报道区间 5%–12%，取 8% 作影子情景；最晚 2029-03 前生效。仅作对比展示，不计入现行净利润。",
+              "in_calc": false,
+              "sources": [
+                {
+                  "id": "S04",
+                  "title": "英国取消小额包裹关税豁免 所有商品统一缴纳关税（2025 秋季预算解读）",
+                  "publisher": "镇江贸促网 / 贸易夜航",
+                  "date": "2025-12",
+                  "url": "http://www.ccpitzj.org.cn/zjmcw/fwflfg/202512/d69a018ebbde4695af2e6ae9d49cb8d8.shtml",
+                  "kind": "government"
+                },
+                {
+                  "id": "S06",
+                  "title": "低价包裹免税时代终结",
+                  "publisher": "泉州晚报",
+                  "date": "2025-11-28",
+                  "url": "https://szb.qzwb.com/qzwb/pc/cons/202511/28/content_162631.html",
+                  "kind": "media"
+                }
+              ]
+            }
+          },
+          {
+            "market_id": "sea",
+            "market_label": "东南亚（示意）",
+            "currency": "USD",
+            "price_local": 28.03,
+            "profit_local": 4.32,
+            "profit_cny": 30.65,
+            "margin": 0.154,
+            "breakeven_cny": 118.67,
+            "duty_model": "从价 12%（示例税率，实际以 HS 编码归类为准）",
+            "lines": [
+              {
+                "key": "revenue",
+                "label": "售价",
+                "local": 28.03,
+                "cny": 199
+              },
+              {
+                "key": "cogs",
+                "label": "采购成本",
+                "local": 8.41,
+                "cny": 59.7
+              },
+              {
+                "key": "duty",
+                "label": "关税",
+                "local": 3.36,
+                "cny": 23.88
+              },
+              {
+                "key": "vat",
+                "label": "GST / VAT（示意）",
+                "local": 2.58,
+                "cny": 18.29
+              },
+              {
+                "key": "commission",
+                "label": "平台佣金（示意）",
+                "local": 3.36,
+                "cny": 23.88
+              },
+              {
+                "key": "handling",
+                "label": "清关 + 支付处理固定费（示意）",
+                "local": 0.6,
+                "cny": 4.26
+              },
+              {
+                "key": "logistics",
+                "label": "物流成本",
+                "local": 5.4,
+                "cny": 38.34
+              }
+            ],
+            "compliance": [
+              {
+                "id": "sea_gst",
+                "label": "目的国 GST / VAT 登记与低值商品代扣",
+                "required": "required",
+                "source_ids": []
+              },
+              {
+                "id": "sea_cert",
+                "label": "当地认证（如 SIRIM / SNI / TISI，按国别）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "sea_origin",
+                "label": "RCEP 原产地证与 HS 归类复核",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "sea_trademark",
+                "label": "目的国商标与平台品牌备案",
+                "required": "required",
+                "source_ids": []
+              }
+            ],
+            "pending_scenario": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo-3",
+      "label": "蓝牙耳机 · 海外仓盈利",
+      "note": "用于展示高客单价 + 海外仓转正",
+      "input": {
+        "category": "3c",
+        "price_cny": 259,
+        "weight_g": 180,
+        "shipping": "overseas",
+        "markets": [
+          "us",
+          "eu",
+          "uk",
+          "sea"
+        ]
+      },
+      "interpretation": [
+        "在 ¥259 客单价、180g、海外仓 的条件下，4 个市场中有 4 个仍为正利润。",
+        "表现最好的是东南亚（示意）：单件净利 +¥79.19（利润率 30.6%）；盈亏平衡客单价为 ¥73.94，当前定价已高于该线。",
+        "最吃力的是英国：单件净利 +¥5.34，主要由物流成本与新增税费共同挤压。",
+        "按四市场平均，改用海外仓可让单件净利变化 +¥4.66；海外仓还会带来备货资金占用与滞销风险，需结合销量稳定性判断。",
+        "注意欧盟列：2026-07-01 起过渡期按商品类别固定征 €3，已计入本次测算；英国 135 英镑豁免目前仅「宣布取消」尚未生效，本表按现行规则计算并单列影子情景。以上为测算示意，非税务与合规建议，实际税率以 HS 编码归类、目的国当期法规与平台账单为准。"
+      ],
+      "result": {
+        "ok": true,
+        "input": {
+          "category": "3c",
+          "category_label": "3C 数码配件",
+          "price_cny": 259,
+          "weight_g": 180,
+          "shipping": "overseas",
+          "shipping_label": "海外仓",
+          "cogs_cny": null,
+          "markets": [
+            "us",
+            "eu",
+            "uk",
+            "sea"
+          ]
+        },
+        "ranking": [
+          {
+            "market_id": "sea",
+            "label": "东南亚（示意）",
+            "profit_cny": 79.19
+          },
+          {
+            "market_id": "us",
+            "label": "美国",
+            "profit_cny": 43.46
+          },
+          {
+            "market_id": "eu",
+            "label": "欧盟",
+            "profit_cny": 15.93
+          },
+          {
+            "market_id": "uk",
+            "label": "英国",
+            "profit_cny": 5.34
+          }
+        ],
+        "best": {
+          "market_id": "sea",
+          "market_label": "东南亚（示意）"
+        },
+        "profitable_count": 4,
+        "shipping_comparison": {
+          "rows": [
+            {
+              "market_id": "us",
+              "market_label": "美国",
+              "direct_profit_cny": 38.21,
+              "overseas_profit_cny": 43.46,
+              "delta_cny": 5.25,
+              "better": "overseas"
+            },
+            {
+              "market_id": "eu",
+              "market_label": "欧盟",
+              "direct_profit_cny": -8.6,
+              "overseas_profit_cny": 15.93,
+              "delta_cny": 24.53,
+              "better": "overseas"
+            },
+            {
+              "market_id": "uk",
+              "market_label": "英国",
+              "direct_profit_cny": 13.74,
+              "overseas_profit_cny": 5.34,
+              "delta_cny": -8.4,
+              "better": "direct"
+            },
+            {
+              "market_id": "sea",
+              "market_label": "东南亚（示意）",
+              "direct_profit_cny": 81.95,
+              "overseas_profit_cny": 79.19,
+              "delta_cny": -2.76,
+              "better": "direct"
+            }
+          ],
+          "avg_delta_cny": 4.66,
+          "recommended": "overseas"
+        },
+        "audit": {
+          "rules_version": "1.0.0",
+          "as_of": "2026-11-26",
+          "disclaimer": "测算示意，非税务与合规建议。所有税率为公开参考示例值，实际以 HS 编码归类、目的国当期法规、平台账单与专业顾问意见为准。",
+          "rate_disclaimer": "示例税率，实际以 HS 编码归类为准",
+          "cogs_disclaimer": "默认采购成本比例为演示假设，可在「进阶」中按实际单件成本覆盖",
+          "formula": "profit(p) = A·p − B；盈亏平衡 p* = B / A",
+          "engine": "src/engine.js（纯本地 JS，无 LLM 参与）"
+        },
+        "markets": [
+          {
+            "market_id": "us",
+            "market_label": "美国",
+            "currency": "USD",
+            "price_local": 36.48,
+            "profit_local": 6.12,
+            "profit_cny": 43.46,
+            "margin": 0.1678,
+            "breakeven_cny": 150.34,
+            "duty_model": "从价 3%（示例税率，实际以 HS 编码归类为准）",
+            "lines": [
+              {
+                "key": "revenue",
+                "label": "售价",
+                "local": 36.48,
+                "cny": 259
+              },
+              {
+                "key": "cogs",
+                "label": "采购成本",
+                "local": 12.77,
+                "cny": 90.65
+              },
+              {
+                "key": "duty",
+                "label": "关税",
+                "local": 1.09,
+                "cny": 7.77
+              },
+              {
+                "key": "vat",
+                "label": "销售税（平台代扣示意）",
+                "local": 2.55,
+                "cny": 18.13
+              },
+              {
+                "key": "commission",
+                "label": "平台佣金（示意）",
+                "local": 5.47,
+                "cny": 38.85
+              },
+              {
+                "key": "handling",
+                "label": "报关 + 支付处理固定费（示意）",
+                "local": 3.49,
+                "cny": 24.78
+              },
+              {
+                "key": "logistics",
+                "label": "物流成本",
+                "local": 4.98,
+                "cny": 35.36
+              }
+            ],
+            "compliance": [
+              {
+                "id": "us_customs",
+                "label": "正式报关 / 完整申报数据",
+                "required": "required",
+                "source_ids": [
+                  "P_US_2025_08"
+                ]
+              },
+              {
+                "id": "us_sales_tax",
+                "label": "州销售税登记或平台代扣核对",
+                "required": "required",
+                "source_ids": [
+                  "S14"
+                ]
+              },
+              {
+                "id": "us_fcc",
+                "label": "FCC（含无线功能的 3C）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "us_fda",
+                "label": "FDA（美妆 / 食品接触）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "us_cpsc",
+                "label": "CPSC / 儿童产品证书（玩具）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "us_ip",
+                "label": "商标 / 专利与平台品牌备案",
+                "required": "required",
+                "source_ids": []
+              }
+            ],
+            "pending_scenario": null
+          },
+          {
+            "market_id": "eu",
+            "market_label": "欧盟",
+            "currency": "EUR",
+            "price_local": 33.64,
+            "profit_local": 2.07,
+            "profit_cny": 15.93,
+            "margin": 0.0615,
+            "breakeven_cny": 198.66,
+            "duty_model": "从价 3%（示例税率，实际以 HS 编码归类为准）",
+            "lines": [
+              {
+                "key": "revenue",
+                "label": "售价",
+                "local": 33.64,
+                "cny": 259
+              },
+              {
+                "key": "cogs",
+                "label": "采购成本",
+                "local": 11.77,
+                "cny": 90.65
+              },
+              {
+                "key": "duty",
+                "label": "关税",
+                "local": 1.01,
+                "cny": 7.77
+              },
+              {
+                "key": "vat",
+                "label": "VAT（示例，成员国 17%–27%）",
+                "local": 7.86,
+                "cny": 60.56
+              },
+              {
+                "key": "commission",
+                "label": "平台佣金（示意）",
+                "local": 5.05,
+                "cny": 38.85
+              },
+              {
+                "key": "handling",
+                "label": "清关 + 支付处理固定费（示意）",
+                "local": 1.2,
+                "cny": 9.24
+              },
+              {
+                "key": "logistics",
+                "label": "物流成本",
+                "local": 4.68,
+                "cny": 36.01
+              }
+            ],
+            "compliance": [
+              {
+                "id": "eu_ioss",
+                "label": "IOSS 注册 / 委托中介申报 VAT",
+                "required": "required",
+                "source_ids": [
+                  "P_EU_2021_07",
+                  "Z03",
+                  "Z04"
+                ]
+              },
+              {
+                "id": "eu_gpsr",
+                "label": "GPSR 欧盟境内责任人 + 产品安全信息",
+                "required": "required",
+                "source_ids": []
+              },
+              {
+                "id": "eu_epr",
+                "label": "EPR 包装 / 电子电器 / 电池注册",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "eu_ce",
+                "label": "CE 符合性声明（3C / 玩具）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "eu_cpn",
+                "label": "CPNP 化妆品通报（美妆）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "eu_trademark",
+                "label": "EUIPO 商标与平台品牌备案",
+                "required": "required",
+                "source_ids": []
+              }
+            ],
+            "pending_scenario": null
+          },
+          {
+            "market_id": "uk",
+            "market_label": "英国",
+            "currency": "GBP",
+            "price_local": 28.15,
+            "profit_local": 0.58,
+            "profit_cny": 5.34,
+            "margin": 0.0206,
+            "breakeven_cny": 238.75,
+            "duty_model": "从价 3%（示例税率，实际以 HS 编码归类为准）",
+            "lines": [
+              {
+                "key": "revenue",
+                "label": "售价",
+                "local": 28.15,
+                "cny": 259
+              },
+              {
+                "key": "cogs",
+                "label": "采购成本",
+                "local": 9.85,
+                "cny": 90.65
+              },
+              {
+                "key": "duty",
+                "label": "关税",
+                "local": 0.84,
+                "cny": 7.77
+              },
+              {
+                "key": "vat",
+                "label": "VAT 20%",
+                "local": 6.77,
+                "cny": 62.33
+              },
+              {
+                "key": "commission",
+                "label": "平台佣金（示意）",
+                "local": 4.22,
+                "cny": 38.85
+              },
+              {
+                "key": "handling",
+                "label": "清关 + 支付处理固定费（示意）",
+                "local": 1,
+                "cny": 9.2
+              },
+              {
+                "key": "logistics",
+                "label": "物流成本",
+                "local": 4.88,
+                "cny": 44.86
+              }
+            ],
+            "compliance": [
+              {
+                "id": "uk_vat",
+                "label": "UK VAT 注册 / 平台代扣核对",
+                "required": "required",
+                "source_ids": [
+                  "S04"
+                ]
+              },
+              {
+                "id": "ukca",
+                "label": "UKCA / CE 符合性（3C / 玩具）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "uk_epr",
+                "label": "包装 EPR 注册",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "uk_trademark",
+                "label": "UKIPO 商标",
+                "required": "required",
+                "source_ids": []
+              },
+              {
+                "id": "uk_watch",
+                "label": "跟踪 2026-03-06 咨询结果与生效日",
+                "required": "pending",
+                "source_ids": [
+                  "P_UK_2025_11"
+                ]
+              }
+            ],
+            "pending_scenario": {
+              "id": "P_UK_2025_11",
+              "label": "若 135 英镑豁免取消后",
+              "extra_duty_rate": 0.08,
+              "profit_cny": -19.52,
+              "delta_cny": -24.86,
+              "note": "报道区间 5%–12%，取 8% 作影子情景；最晚 2029-03 前生效。仅作对比展示，不计入现行净利润。",
+              "in_calc": false,
+              "sources": [
+                {
+                  "id": "S04",
+                  "title": "英国取消小额包裹关税豁免 所有商品统一缴纳关税（2025 秋季预算解读）",
+                  "publisher": "镇江贸促网 / 贸易夜航",
+                  "date": "2025-12",
+                  "url": "http://www.ccpitzj.org.cn/zjmcw/fwflfg/202512/d69a018ebbde4695af2e6ae9d49cb8d8.shtml",
+                  "kind": "government"
+                },
+                {
+                  "id": "S06",
+                  "title": "低价包裹免税时代终结",
+                  "publisher": "泉州晚报",
+                  "date": "2025-11-28",
+                  "url": "https://szb.qzwb.com/qzwb/pc/cons/202511/28/content_162631.html",
+                  "kind": "media"
+                }
+              ]
+            }
+          },
+          {
+            "market_id": "sea",
+            "market_label": "东南亚（示意）",
+            "currency": "USD",
+            "price_local": 36.48,
+            "profit_local": 11.15,
+            "profit_cny": 79.19,
+            "margin": 0.3057,
+            "breakeven_cny": 73.94,
+            "duty_model": "从价 3%（示例税率，实际以 HS 编码归类为准）",
+            "lines": [
+              {
+                "key": "revenue",
+                "label": "售价",
+                "local": 36.48,
+                "cny": 259
+              },
+              {
+                "key": "cogs",
+                "label": "采购成本",
+                "local": 12.77,
+                "cny": 90.65
+              },
+              {
+                "key": "duty",
+                "label": "关税",
+                "local": 1.09,
+                "cny": 7.77
+              },
+              {
+                "key": "vat",
+                "label": "GST / VAT（示意）",
+                "local": 2.88,
+                "cny": 20.47
+              },
+              {
+                "key": "commission",
+                "label": "平台佣金（示意）",
+                "local": 4.38,
+                "cny": 31.08
+              },
+              {
+                "key": "handling",
+                "label": "清关 + 支付处理固定费（示意）",
+                "local": 0.6,
+                "cny": 4.26
+              },
+              {
+                "key": "logistics",
+                "label": "物流成本",
+                "local": 3.6,
+                "cny": 25.59
+              }
+            ],
+            "compliance": [
+              {
+                "id": "sea_gst",
+                "label": "目的国 GST / VAT 登记与低值商品代扣",
+                "required": "required",
+                "source_ids": []
+              },
+              {
+                "id": "sea_cert",
+                "label": "当地认证（如 SIRIM / SNI / TISI，按国别）",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "sea_origin",
+                "label": "RCEP 原产地证与 HS 归类复核",
+                "required": "conditional",
+                "source_ids": []
+              },
+              {
+                "id": "sea_trademark",
+                "label": "目的国商标与平台品牌备案",
+                "required": "required",
+                "source_ids": []
+              }
+            ],
+            "pending_scenario": null
+          }
+        ]
+      }
+    }
+  ]
+}

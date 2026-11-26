@@ -1,0 +1,18 @@
+# 依赖与构建
+node_modules/
+dist/
+.vite/
+
+# 本地凭证（严禁入库）
+.env
+.env.local
+.env.*.local
+
+# 日志与临时
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+
+# 说明：public/standalone.html 与 public/data/demo-results.json 为脚本可复现生成物，
+# 但作为「三项容错」的交付证据一并入库，clone 后无需构建即可打开离线保底页。

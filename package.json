@@ -1,0 +1,26 @@
+{
+  "name": "crossborder-ledger",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "出海账本 CrossBorder Ledger · Zhihu Hackathon S3",
+  "scripts": {
+    "sync": "node scripts/sync-rules.mjs",
+    "predev": "npm run sync",
+    "dev": "vite",
+    "prebuild": "npm run sync",
+    "build": "vite build",
+    "preview": "vite preview",
+    "selfcheck": "node scripts/selfcheck.mjs",
+    "selfcheck:ui": "node scripts/selfcheck-ui.mjs",
+    "demo-cache": "node scripts/gen-demo-cache.mjs",
+    "standalone": "node scripts/gen-standalone.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10"
+  }
+}
