@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { computeAll, computeMarket, templateInterpretation, validateInput } from '../src/engine.js';
+import { advise } from '../src/advisor.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rules = JSON.parse(fs.readFileSync(path.join(root, 'public/data/rules.json'), 'utf8'));
@@ -89,6 +90,53 @@ check('两次调用完全一致（零随机）', JSON.stringify(a) === JSON.stri
 check('解读含免责声明', a[a.length - 1].includes('非税务'));
 check('非法品类被拒绝', validateInput(rules, { ...rules.demo_cases[0].input, category: 'nope' }).length > 0);
 check('负客单价被拒绝', validateInput(rules, { ...rules.demo_cases[0].input, price_cny: -1 }).length > 0);
+
+console.log('=== 7. 引导式问诊与文化画像（个性化过滤，不做整表平铺） ===');
+const allGates = rules.compliance_gates || [];
+const allProfiles = rules.culture_profiles || [];
+const srcSet = new Set(rules.sources.map(s => s.id));
+const polSet = new Set(rules.policy_timeline.map(p => p.id));
+const mktSet = new Set(rules.markets.map(m => m.id));
+check('商品特征标签齐备', (rules.product_traits || []).length >= 10);
+check('关注点选项齐备', (rules.concerns || []).length >= 4);
+check('法规卡点齐备', allGates.length >= 25, 'count=' + allGates.length);
+check('四市场都有文化画像', mktSet.size === allProfiles.length && allProfiles.every(c => mktSet.has(c.market)));
+check('文化免责声明明确「不是法规」', (rules.culture_disclaimer || '').includes('不是法规'));
+check('卡点引用无悬空 id', allGates.every(g =>
+  (g.source_ids || []).every(s => srcSet.has(s)) && (!g.policy_id || polSet.has(g.policy_id))));
+check('卡点市场、等级、类别合法', allGates.every(g =>
+  mktSet.has(g.market) && ['blocker', 'high', 'medium'].includes(g.severity) && !!g.kind));
+check('文化画像引用无悬空 id', allProfiles.every(c =>
+  (c.source_ids || []).every(s => srcSet.has(s)) &&
+  [...(c.preferences || []), ...(c.avoid || [])].every(x => (x.source_ids || []).every(s => srcSet.has(s)))));
+
+const baseAdv = { category: '3c', shipping: 'direct', markets: [...mktSet], traits: [], concerns: [] };
+const a0 = advise(rules, baseAdv);
+check('默认不整表平铺（命中数 < 总规则数）', a0.gate_count < allGates.length && a0.hidden_count > 0,
+  'hit=' + a0.gate_count + ' hidden=' + a0.hidden_count);
+check('命中数与隐藏数守恒', a0.gate_count + a0.hidden_count === allGates.length);
+check('每条命中规则都说明「为什么给你看」', a0.gates.every(g => g.matched_by && g.matched_by.length > 0));
+check('先办三件事不超过 3 条', a0.priorities.length > 0 && a0.priorities.length <= 3);
+check('存在已计入测算的卡点', a0.in_calc_count > 0 && a0.in_calc_count < a0.gate_count);
+check('欧盟 €3 标为已计入、英国未生效标为不计入',
+  allGates.find(g => g.id === 'eu_flat3').in_calc === true &&
+  allGates.find(g => g.id === 'uk_135').in_calc === false &&
+  allGates.find(g => g.id === 'uk_135').status === 'announced_not_effective');
+
+const a1 = advise(rules, { ...baseAdv, traits: ['wireless', 'battery', 'green_claim'] });
+const newIds = a1.gates.filter(g => !a0.gates.some(x => x.id === g.id)).map(g => g.id);
+check('勾选商品特征后自动追加对应卡点', newIds.length >= 5, newIds.join(','));
+check('特征触发具体认证项', newIds.includes('us_fcc') && newIds.includes('eu_ce') && newIds.includes('eu_epr_weee'));
+const a2 = advise(rules, { ...baseAdv, shipping: 'overseas' });
+check('发货方式触发：海外仓不出现按件 €3', !a2.gates.some(g => g.id === 'eu_flat3') && a0.gates.some(g => g.id === 'eu_flat3'));
+
+const cultureInput = { category: 'beauty', shipping: 'direct', markets: ['eu', 'sea'], traits: ['skin_contact', 'religious_symbol', 'human_figure'], concerns: [] };
+const a3 = advise(rules, cultureInput);
+const a4 = advise(rules, { ...cultureInput, concerns: ['culture'] });
+check('文化画像按特征给出高危命中', a3.by_market.some(p => p.culture_risk === 'high' && p.culture.hits.length > 0));
+check('关注「文化踩雷」时才插入文化预警', a3.culture_alerts.length === 0 && a4.culture_alerts.length > 0);
+check('问诊结果零随机（两次调用一致）', JSON.stringify(advise(rules, baseAdv)) === JSON.stringify(a0));
+check('文化提示都带免责口径', a3.by_market.every(p => !p.culture || !!p.culture.disclaimer));
 
 console.log('\n=== 演示案例结果速览（人民币 / 单件） ===');
 rules.demo_cases.forEach(dc => {

@@ -35,6 +35,7 @@ try {
   const mod = await import('file://' + tmp.replace(/\\/g, '/') + '?v=' + Date.now());
   const rules = JSON.parse(fs.readFileSync(path.join(root, 'public/data/rules.json'), 'utf8'));
   const { computeAll, templateInterpretation } = await import('../src/engine.js');
+  const { advise } = await import('../src/advisor.js');
   const input = rules.demo_cases[0].input;
   const result = computeAll(rules, input);
   const interp = templateInterpretation(rules, result);
@@ -47,6 +48,8 @@ try {
   check('三个演示案例按钮', rules.demo_cases.every((d, i) => h1.includes('案例 ' + (i + 1))));
   check('免责声明可见', h1.includes('非税务与合规建议'));
   check('开场数据可见', h1.includes('2845 亿元') && h1.includes('超 12 万家'));
+  check('商品特征与关注点字段可见', h1.includes('我的货有什么特点') && h1.includes('我最担心什么') && h1.includes('带无线 / 蓝牙') && h1.includes('最怕文化踩雷'));
+  check('明确「特征不改算账公式」', h1.includes('不影响上面的算账公式'));
   check('无 undefined / NaN', !h1.includes('undefined') && !h1.includes('NaN'));
 
   console.log('=== 2. 结果页（ResultPanel） ===');
@@ -65,6 +68,10 @@ try {
   check('解读 3–5 句渲染', interp.length >= 3 && interp.length <= 5 && h2.includes(interp[0].slice(0, 12)));
   check('可复算公式', h2.includes('profit(p) = A·p − B'));
   check('知乎回流', h2.includes('延伸阅读 · 知乎跨境话题'));
+  check('专属问诊卡渲染', h2.includes('你的专属出海问诊') && h2.includes('先办这三件') && h2.includes('已替你收起'));
+  check('规则给出触发原因与动作', h2.includes('为什么给你看') && h2.includes('你要做：'));
+  check('四市场卡片含法规与文化两条线', h2.includes('法规卡点') && h2.includes('文化风险'));
+  check('文化适配卡与免责口径', h2.includes('文化适配 · 选区域与选品参考') && h2.includes('不是法规'));
   check('无 undefined / NaN', !h2.includes('undefined') && !h2.includes('NaN'));
 
   console.log('=== 3. 报告页（短链落地） ===');
@@ -78,8 +85,25 @@ try {
   check('报告页关键新规', h3.includes('关键新规') && h3.includes('2026-07-01'));
   check('报告页免责', h3.includes('非税务与合规建议'));
   check('报告页知乎回流', h3.includes('延伸阅读 · 知乎跨境话题'));
+  check('报告页含专属法规卡点摘要', h3.includes('你的专属法规卡点') && h3.includes('必须先办'));
+  check('v1 旧短链（无 t/n）仍可渲染', h3.includes('独立测算报告') && !h3.includes('undefined'));
   check('无 undefined / NaN', !h3.includes('undefined') && !h3.includes('NaN'));
   global.window.location.hash = '';
+
+  console.log('=== 3b. 个性化问诊（带商品特征与文化关注点） ===');
+  const advFeat = advise(rules, {
+    category: 'beauty', shipping: 'direct', markets: ['eu', 'sea'],
+    traits: ['skin_contact', 'religious_symbol', 'human_figure'], concerns: ['culture']
+  });
+  const h4 = renderToStaticMarkup(React.createElement(mod.AdvisorPanel, { adv: advFeat }));
+  const h5 = renderToStaticMarkup(React.createElement(mod.CulturePanel, { adv: advFeat }));
+  const advBase = advise(rules, { category: '3c', shipping: 'direct', markets: ['eu', 'sea'], traits: [], concerns: [] });
+  check('特征改变命中集合（个性化生效）', advFeat.gate_count !== advBase.gate_count || advFeat.hidden_count !== advBase.hidden_count);
+  check('美妆 + 宗教符号触发专项卡点', h4.includes('CPNP') && h4.includes('宗教敏感'));
+  check('勾选文化关注点时显示预警', h4.includes('最怕文化踩雷'));
+  check('文化卡给出选区域与设计动作', h5.includes('选不选这个市场') && h5.includes('落到设计上'));
+  check('文化卡显示高危命中', h5.includes('和你勾的特征直接相关') && h5.includes('文化风险 较高'));
+  check('两个新视图无 undefined / NaN', !h4.includes('undefined') && !h4.includes('NaN') && !h5.includes('undefined') && !h5.includes('NaN'));
 
   console.log('=== 4. 构建产物与凭证 ===');
   const distHtml = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8');
